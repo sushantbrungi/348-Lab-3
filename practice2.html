@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Font Control</title>
+    <style>
+        #demoParagraph {
+            padding: 20px;
+            margin: 20px;
+            width: 60%;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS Font Control</h1>
+    
+    <p id="demoParagraph">
+        This is a paragraph of dummy text. You can change how I look using the controls below!
+        Try different RGB values to make me look more colorful. RGB values range from 0 to 255.
+        For example, (255, 0, 0) is red, (0, 255, 0) is green, and (0, 0, 255) is blue.
+    </p>
+    
+    <h3>Change Paragraph Color (RGB):</h3>
+    R: <input type="number" id="pr" min="0" max="255" value="0"> 
+    G: <input type="number" id="pg" min="0" max="255" value="0"> 
+    B: <input type="number" id="pb" min="0" max="255" value="0">
+    <button onclick="changeColor()">Apply Color</button>
+    
+    <h3>Change Border (RGB and Width):</h3>
+    R: <input type="number" id="br" min="0" max="255" value="0">
+    G: <input type="number" id="bg" min="0" max="255" value="0">
+    B: <input type="number" id="bb" min="0" max="255" value="0">
+    Width: <input type="number" id="bw" min="0" max="20" value="1">
+    <button onclick="changeBorder()">Apply Border</button>
+
+    <script>
+        function changeColor() {
+            let r = document.getElementById("pr").value;
+            let g = document.getElementById("pg").value;
+            let b = document.getElementById("pb").value;
+            document.getElementById("demoParagraph").style.color = `rgb(${r}, ${g}, ${b})`;
+        }
+        
+        function changeBorder() {
+            let r = document.getElementById("br").value;
+            let g = document.getElementById("bg").value;
+            let b = document.getElementById("bb").value;
+            let w = document.getElementById("bw").value;
+            document.getElementById("demoParagraph").style.border = `${w}px solid rgb(${r}, ${g}, ${b})`;
+        }
+    </script>
+</body>
+</html>
